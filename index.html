@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenberry — Wellness, refined by nature.</title>
+<meta name="description" content="Zenberry blends organic, full-spectrum hemp with functional science — crafted for calm, focus, recovery, and everything in between.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark: #303032;
+    --dark-2: #414144;
+    --ink: #171614;
+    --teal: #024653;
+    --teal-2: #013640;
+    --mint: #06EF7E;
+    --aqua: #3DDBC4;
+    --bg: #F5F5F5;
+    --bg-2: #EDEDED;
+    --white: #FFFFFF;
+    --border: #E0E0E0;
+    --muted-fg: #6b6b6b;
+    --c-balance: #9C6F4F;
+    --c-social: #564F9C;
+    --c-calm: #4F9C68;
+    --radius-pill: 999px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Exo', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1240px;margin:0 auto;padding:0 40px;}
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,.8,.3,1),transform .7s cubic-bezier(.16,.8,.3,1);}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  .reveal-stagger.is-visible > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.16,.8,.3,1),transform .6s cubic-bezier(.16,.8,.3,1);}
+  .reveal-stagger.is-visible > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.is-visible > *:nth-child(2){transition-delay:.15s;}
+  .reveal-stagger.is-visible > *:nth-child(3){transition-delay:.25s;}
+  .reveal-stagger.is-visible > *:nth-child(4){transition-delay:.35s;}
+  .reveal-stagger.is-visible > *:nth-child(5){transition-delay:.45s;}
+  .reveal-stagger.is-visible > *:nth-child(6){transition-delay:.55s;}
+
+  /* ---------- reusable ---------- */
+  .eyebrow{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    color:var(--teal);
+    font-weight:700;
+  }
+  .eyebrow.on-dark{color:var(--mint);}
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:34px;font-weight:700;color:var(--dark);letter-spacing:-.01em;}
+  .section-head p{margin-top:16px;font-size:15px;color:var(--muted-fg);}
+  .section-head.on-dark h2{color:var(--bg);}
+  .section-head.on-dark p{color:#bcd6d2;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border-radius:var(--radius-pill);
+    padding:15px 30px;
+    font-size:14px;
+    font-weight:700;
+    font-family:'Exo',sans-serif;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, opacity .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.3);}
+  .btn-primary{background:var(--mint);color:var(--dark);}
+  .btn-primary:hover{opacity:.92;}
+  .btn-outline{background:transparent;color:var(--dark);border-color:var(--dark);}
+  .btn-outline:hover{background:var(--dark);color:var(--bg);}
+  .btn-outline.on-dark{color:var(--bg);border-color:rgba(245,245,245,.4);}
+  .btn-outline.on-dark:hover{background:var(--bg);color:var(--dark);}
+  .btn-dark{background:var(--dark);color:var(--bg);}
+  .btn-dark:hover{opacity:.88;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--dark);
+    color:var(--bg);
+    text-align:center;
+    font-size:12px;
+    letter-spacing:.04em;
+    padding:9px 0;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,245,245,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .25s ease;
+  }
+  header.is-scrolled{box-shadow:0 4px 20px -8px rgba(0,0,0,.12);}
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+  }
+  .nav-logo{height:26px;}
+  .nav-logo img{height:100%;width:auto;}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:600;color:var(--ink);}
+  .nav-links a{opacity:.75;transition:opacity .15s;position:relative;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--ink);transition:width .2s ease;}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-icons{display:flex;align-items:center;gap:20px;}
+  .nav-icons svg{width:19px;height:19px;stroke:var(--ink);opacity:.8;transition:opacity .15s, transform .15s;}
+  .nav-icons svg:hover{opacity:1;transform:translateY(-1px);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:130px 40px 110px;
+    background-image:url('hero-bg.png');
+    background-size:cover;
+    background-position:center;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:680px;margin:0 auto;}
+  .hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;}
+  .hero-badge{
+    display:inline-flex;align-items:center;
+    font-size:11px;font-weight:700;letter-spacing:.03em;
+    padding:6px 14px;border-radius:999px;
+    white-space:nowrap;
+    background:rgba(255,255,255,.55);
+    color:var(--muted-fg);
+    backdrop-filter:blur(4px);
+  }
+  .hero h1{
+    font-size:58px;
+    font-weight:800;
+    color:var(--dark);
+    letter-spacing:-.02em;
+    margin-bottom:26px;
+    animation:heroFadeUp 1s cubic-bezier(.16,.8,.3,1) both;
+  }
+  .hero h1 .hl{color:var(--mint);}
+  .hero .sub{font-size:17px;color:var(--ink);opacity:.75;max-width:520px;margin:0 auto 40px;animation:heroFadeUp 1s .1s cubic-bezier(.16,.8,.3,1) both;}
+  .hero .btn-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:heroFadeUp 1s .2s cubic-bezier(.16,.8,.3,1) both;}
+  @keyframes heroFadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- Divider banner ---------- */
+  .divider-banner{
+    height:160px;
+    background-image:url('divider-banner.png');
+    background-size:cover;
+    background-position:center 30%;
+  }
+
+  /* ---------- Benefits ---------- */
+  .benefits{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(160deg,#035b6c 0%, var(--teal) 45%, var(--teal-2) 100%);
+    padding:100px 40px;
+  }
+  .benefits::before{
+    content:"";
+    position:absolute;
+    width:560px;height:560px;
+    background:var(--mint);
+    border-radius:50%;
+    filter:blur(130px);
+    opacity:.14;
+    top:-220px; right:-140px;
+  }
+  .benefits::after{
+    content:"";
+    position:absolute;
+    width:480px;height:480px;
+    background:var(--aqua);
+    border-radius:50%;
+    filter:blur(150px);
+    opacity:.12;
+    bottom:-220px; left:-160px;
+  }
+  .benefits .container{position:relative;z-index:2;}
+  .badge-panel{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius-lg);
+    padding:40px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:0;
+    backdrop-filter:blur(10px);
+  }
+  .badge-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 26px;
+    transition:transform .25s ease;
+  }
+  .badge-item:hover{transform:translateY(-4px);}
+  .badge-item img{width:104px;height:104px;}
+  .badge-divider{width:1.5px;height:60px;background:linear-gradient(var(--mint),transparent);opacity:.5;}
+  .compliance-note{
+    position:relative; z-index:2;
+    text-align:center;
+    font-size:12px;
+    color:#9dc0bb;
+    margin-top:44px;
+    padding-top:28px;
+    border-top:1px solid rgba(245,245,245,.15);
+    max-width:600px;
+    margin-left:auto;margin-right:auto;
+  }
+
+  /* ---------- Vitrine (3-col) ---------- */
+  .vitrine{padding:100px 40px;background:var(--bg);}
+  .vitrine-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .vitrine-card{
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    background:var(--white);
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+    transition:transform .3s cubic-bezier(.16,.8,.3,1), box-shadow .3s ease;
+  }
+  .vitrine-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -20px rgba(0,0,0,.2);}
+  .vitrine-card-img{height:340px;overflow:hidden;}
+  .vitrine-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .vitrine-card:hover .vitrine-card-img img{transform:scale(1.05);}
+  .vitrine-card-body{padding:22px 24px 26px;}
+  .vitrine-top-bar{width:36px;height:3px;background:var(--mint);border-radius:2px;margin-bottom:14px;}
+  .vitrine-card.is-soon .vitrine-top-bar{background:#bbb;}
+  .vitrine-card-body h3{font-size:18px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+  .vitrine-card-body p{font-size:13.5px;color:var(--muted-fg);}
+
+  /* ---------- Promo ---------- */
+  .promo{padding:100px 40px;background:var(--white);}
+  .promo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .promo-visual{
+    background:var(--bg-2);
+    border-radius:var(--radius-lg);
+    padding:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .promo-visual img{max-height:420px;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.15));transition:transform .4s ease;}
+  .promo-visual:hover img{transform:scale(1.03) translateY(-4px);}
+  .promo-content .eyebrow{margin-bottom:16px;}
+  .promo-content h2{font-size:32px;font-weight:700;color:var(--dark);margin-bottom:18px;letter-spacing:-.01em;}
+  .promo-content p{font-size:15px;color:var(--muted-fg);max-width:440px;margin-bottom:26px;}
+  .price-row{display:flex;align-items:center;gap:14px;margin-bottom:30px;}
+  .price-now{font-size:26px;font-weight:800;color:var(--dark);}
+  .price-old{font-size:15px;color:#a3a3a3;text-decoration:line-through;}
+  .save-tag{
+    font-size:12px;
+    font-weight:700;
+    color:var(--teal);
+    background:rgba(2,70,83,.08);
+    padding:5px 12px;
+    border-radius:var(--radius-pill);
+  }
+
+  /* ---------- Shop by Need ---------- */
+  .shop{position:relative;overflow:hidden;background:var(--teal);padding:100px 40px;}
+  .shop-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .shop-card{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    transition:transform .3s cubic-bezier(.16,.8,.3,1), box-shadow .3s ease;
+  }
+  .shop-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px -20px rgba(0,0,0,.35);}
+  .shop-card-img{height:230px;overflow:hidden;}
+  .shop-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .shop-card:hover .shop-card-img img{transform:scale(1.06);}
+  .shop-card-body{padding:30px 28px;}
+  .shop-card-body h3{font-size:19px;font-weight:700;color:var(--dark);margin-bottom:10px;}
+  .shop-card-body p{font-size:13.5px;color:var(--muted-fg);margin-bottom:20px;}
+  .shop-card-body .link{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13.5px;font-weight:700;color:var(--dark);
+    border-bottom:1.5px solid var(--dark);padding-bottom:2px;
+    transition:gap .2s ease;
+  }
+  .shop-card-body .link:hover{gap:10px;}
+  .also-note{position:relative;z-index:2;text-align:center;font-size:13px;color:#a9c9c5;margin:40px 0 8px;}
+  .shop-footer{position:relative;z-index:2;text-align:center;margin-top:32px;}
+
+  /* ---------- Collections ---------- */
+  .collections{padding:100px 40px;background:var(--bg);}
+  .coll-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .coll-card{text-align:center;}
+  .coll-card-img{height:290px;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px;}
+  .coll-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .coll-card:hover .coll-card-img img{transform:scale(1.06);}
+  .coll-card h4{font-size:19px;font-weight:700;color:var(--dark);margin-bottom:10px;}
+  .coll-underline{width:56px;height:3px;margin:0 auto 16px;border-radius:2px;}
+  .coll-card p{font-size:13px;color:var(--muted-fg);padding:0 12px;}
+  .coll-footer{text-align:center;margin-top:44px;}
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:140px 40px;
+    background-image:url('final-cta-bg.png');
+    background-size:cover;
+    background-position:center;
+  }
+  .final-cta-inner{position:relative;z-index:2;max-width:660px;margin:0 auto;}
+  .final-cta h2{font-size:34px;font-weight:700;color:var(--dark);letter-spacing:-.01em;margin-bottom:20px;}
+  .final-cta p{font-size:15px;color:rgba(23,22,20,.68);max-width:480px;margin:0 auto 36px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--teal-2);color:#dce7e6;}
+  .footer-top{padding:70px 40px 40px;}
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr 1fr;
+    gap:40px;
+    max-width:1240px;
+    margin:0 auto 46px;
+  }
+  .footer-logo{height:24px;margin-bottom:18px;}
+  .footer-logo svg{height:100%;width:auto;}
+  .footer-logo svg path{fill:#EDEDED !important;}
+  .footer-col p{font-size:13px;color:#a9bdba;max-width:230px;}
+  .footer-col h5{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7fa39e;margin-bottom:16px;}
+  .footer-col a{display:block;font-size:13.5px;color:#d3e2df;margin-bottom:11px;opacity:.9;transition:opacity .15s;}
+  .footer-col a:hover{opacity:1;text-decoration:underline;}
+  .footer-newsletter{display:flex;gap:10px;margin-top:18px;max-width:320px;}
+  .footer-newsletter input{
+    flex:1;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:var(--radius-pill);
+    padding:10px 16px;
+    font-size:12.5px;
+    color:#EDEDED;
+    font-family:'Exo',sans-serif;
+  }
+  .footer-newsletter input::placeholder{color:#8fa8a4;}
+  .footer-newsletter button{
+    background:var(--mint);
+    color:var(--dark);
+    border:none;
+    border-radius:var(--radius-pill);
+    padding:10px 18px;
+    font-size:12.5px;
+    font-weight:700;
+    font-family:'Exo',sans-serif;
+    cursor:pointer;
+    transition:opacity .15s;
+  }
+  .footer-newsletter button:hover{opacity:.85;}
+  .footer-legal{border-top:1px solid rgba(255,255,255,.12);padding:26px 0 32px;}
+  .footer-legal-inner{max-width:1240px;margin:0 auto;padding:0 40px;}
+  .footer-legal p{font-size:10.5px;color:#8fa8a4;margin-bottom:8px;line-height:1.7;}
+  .footer-bottom-row{
+    display:flex;justify-content:space-between;align-items:center;
+    max-width:1240px;margin:0 auto;padding:20px 40px 0;
+    font-size:11.5px;color:#7fa39e;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+
+  @media (max-width:900px){
+    .benefits-grid, .badge-panel{flex-direction:column;}
+    .badge-divider{width:60px;height:1.5px;background:linear-gradient(90deg,var(--mint),transparent);}
+    .vitrine-grid{grid-template-columns:1fr;}
+    .promo-grid{grid-template-columns:1fr;}
+    .shop-grid{grid-template-columns:1fr;}
+    .coll-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .hero h1{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">FREE SHIPPING ON ORDERS OVER $75 &nbsp;·&nbsp; THIRD-PARTY LAB TESTED &nbsp;·&nbsp; USDA ORGANIC</div>
+
+<header id="siteHeader">
+  <div class="container nav">
+    <div class="nav-logo">
+      <img src="logo.png" alt="Zenberry">
+    </div>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="hero-badge">100% Full Spectrum Hemp</span>
+      <span class="hero-badge">USDA Certified Organic</span>
+      <span class="hero-badge">Grown &amp; Made in the USA</span>
+    </div>
+    <h1>Wellness, refined<br><span class="hl">by nature.</span></h1>
+    <p class="sub">Zenberry blends organic, full-spectrum hemp with functional science — crafted for calm, focus, recovery, and everything in between.</p>
+    <div class="btn-row">
+      <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+      <a href="#" class="btn btn-outline">Find Your Formula</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider-banner"></div>
+
+<section class="benefits">
+  <div class="container">
+    <div class="section-head on-dark reveal" style="margin-bottom:48px;">
+      <div class="eyebrow on-dark">Why Zenberry</div>
+      <h2>Trust you can <span class="hl-mint" style="color:var(--mint);">verify</span>.</h2>
+      <p>Every batch tested. Every claim certified. Nothing hidden.</p>
+    </div>
+
+    <div class="badge-panel reveal">
+      <div class="badge-item"><img src="badge-usda-organic.png" alt="USDA Organic"></div>
+      <div class="badge-divider"></div>
+      <div class="badge-item"><img src="badge-full-spectrum.png" alt="Full Spectrum"></div>
+      <div class="badge-divider"></div>
+      <div class="badge-item"><img src="badge-lab-tested.png" alt="Third-Party Lab Tested"></div>
+      <div class="badge-divider"></div>
+      <div class="badge-item"><img src="badge-non-gmo.png" alt="Non-GMO"></div>
+      <div class="badge-divider"></div>
+      <div class="badge-item"><img src="badge-vegan.png" alt="Vegan"></div>
+      <div class="badge-divider"></div>
+      <div class="badge-item"><img src="badge-gluten-free.png" alt="Gluten-Free"></div>
+    </div>
+
+    <p class="compliance-note reveal">All Zenberry products contain &lt; 0.3% THC on a dry-weight basis and are Farm Bill compliant, legal to ship nationwide.</p>
+  </div>
+</section>
+
+<section class="vitrine">
+  <div class="container">
+    <div class="vitrine-grid reveal-stagger">
+      <div class="vitrine-card">
+        <div class="vitrine-card-img"><img src="vitrine-daily-balance.png" alt="Daily Balance"></div>
+        <div class="vitrine-card-body">
+          <div class="vitrine-top-bar"></div>
+          <h3>Daily Balance</h3>
+          <p>Mood, focus, and everyday equilibrium</p>
+        </div>
+      </div>
+      <div class="vitrine-card">
+        <div class="vitrine-card-img"><img src="vitrine-pain-recovery.png" alt="Pain & Recovery"></div>
+        <div class="vitrine-card-body">
+          <div class="vitrine-top-bar"></div>
+          <h3>Pain &amp; Recovery</h3>
+          <p>Real relief, from workouts to chronic pain</p>
+        </div>
+      </div>
+      <div class="vitrine-card is-soon">
+        <div class="vitrine-card-img"><img src="vitrine-sleep-support.png" alt="Sleep Support"></div>
+        <div class="vitrine-card-body">
+          <div class="vitrine-top-bar"></div>
+          <h3>Sleep Support</h3>
+          <p>Deep, restorative rest — coming soon</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="promo-grid">
+    <div class="promo-visual reveal">
+      <img src="promo-balance-500.png" alt="Balance 500">
+    </div>
+    <div class="promo-content reveal">
+      <div class="eyebrow">Featured This Week</div>
+      <h2>Your First Step to Balance</h2>
+      <p>Balance 500 is where most people start — a gentle, full-spectrum tincture that supports mood and emotional balance without overwhelming your day. USDA Organic. Mint or natural flavor.</p>
+      <div class="price-row">
+        <span class="price-now">$59.99</span>
+        <span class="price-old">$69.99</span>
+        <span class="save-tag">Save 14%</span>
+      </div>
+      <a href="#" class="btn btn-primary">Shop Balance 500</a>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="container">
+    <div class="section-head on-dark reveal">
+      <div class="eyebrow on-dark">Shop by Need</div>
+      <h2>Two ways to feel better today.</h2>
+    </div>
+    <div class="shop-grid reveal-stagger">
+      <div class="shop-card">
+        <div class="shop-card-img"><img src="shop-daily-balance.png" alt="Daily Balance"></div>
+        <div class="shop-card-body">
+          <h3>Daily Balance</h3>
+          <p>Tinctures crafted for mood, focus, and everyday emotional balance.</p>
+          <span class="link">Shop Daily Balance →</span>
+        </div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-card-img"><img src="shop-pain-recovery.png" alt="Pain & Recovery"></div>
+        <div class="shop-card-body">
+          <h3>Pain &amp; Recovery</h3>
+          <p>Topicals built for real relief — from post-workout soreness to chronic pain.</p>
+          <span class="link">Shop Pain &amp; Recovery →</span>
+        </div>
+      </div>
+    </div>
+    <p class="also-note">Also in the works: Sleep Support · Beauty &amp; Skincare · Pet Care</p>
+    <div class="shop-footer">
+      <a href="#" class="btn btn-outline on-dark">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<section class="collections" id="collections">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Collections</div>
+    </div>
+    <div class="coll-grid reveal-stagger">
+      <div class="coll-card">
+        <div class="coll-card-img"><img src="collection-balance.png" alt="Balance Collection"></div>
+        <h4>Balance Collection</h4>
+        <div class="coll-underline" style="background:var(--c-balance);"></div>
+        <p>For the days that ask a lot of you. Mood support, minus the fog.</p>
+      </div>
+      <div class="coll-card">
+        <div class="coll-card-img"><img src="collection-social.png" alt="Social Collection"></div>
+        <h4>Social Collection</h4>
+        <div class="coll-underline" style="background:var(--c-social);"></div>
+        <p>Built for bodies that don't stop. Fast-absorbing relief, made to move with you.</p>
+      </div>
+      <div class="coll-card">
+        <div class="coll-card-img"><img src="collection-calm.png" alt="Calm Collection"></div>
+        <h4>Calm Collection</h4>
+        <div class="coll-underline" style="background:var(--c-calm);"></div>
+        <p>Slow down, on purpose. Formulated for rest, quiet, and real recovery.</p>
+      </div>
+    </div>
+    <div class="coll-footer">
+      <a href="#" class="btn btn-outline">Explore All Collections</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="final-cta-inner reveal">
+    <h2>Support your wellness. Enhance enjoyment. Live elevated.</h2>
+    <p>Join the movement of people who refuse to compromise on their mind and body — American-grown hemp, backed by functional science.</p>
+    <a href="#shop" class="btn btn-dark">Shop Now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Zenberry" style="height:100%;width:auto;filter:brightness(0) invert(1);">
+        </div>
+        <p>Organic, full-spectrum hemp — crafted for calm, focus, and recovery.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Your email">
+          <button>Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#">Daily Balance</a>
+        <a href="#">Pain &amp; Recovery</a>
+        <a href="#">Pet Care</a>
+        <a href="#">All Products</a>
+        <a href="#">Collections</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <div class="footer-legal-inner">
+      <p>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. Results may vary.</p>
+      <p>The 2018 Agriculture Improvement Act ("Farm Bill") allows for shipment of hemp-derived products across the United States. Many states have their own laws regarding products that contain THC — be sure to check with your state.</p>
+      <p>When you order products from us, you agree that we will not be responsible for, and you release us from, any claims for liability or losses incurred as a result of state or local laws.</p>
+    </div>
+  </div>
+  <div class="footer-bottom-row">
+    <span>© 2026 Zenberry Naturals. All rights reserved.</span>
+    <span>21+ · Not intended for individuals under 21 years of age.</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal animations
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Header shadow on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
